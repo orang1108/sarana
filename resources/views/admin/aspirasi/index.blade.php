@@ -51,9 +51,6 @@
 
 @section('content')
 <div class="main-card">
-    <h3 class="page-title text-center">
-        <i class="bi bi-chat-dots me-2"></i>Aspirasi Masuk
-    </h3>
 
     @if(session('success'))
         <div class="alert alert-success alert-dismissible fade show">
@@ -69,6 +66,33 @@
             <h5 class="mt-3">Semua aspirasi sudah diberi feedback</h5>
         </div>
     @else
+
+    {{-- FILTER ASPIRASI MASUK --}}
+<form method="GET" class="mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label class="fw-semibold text-purple">Tanggal Mulai</label>
+            <input type="date"
+                   name="tanggal_mulai"
+                   value="{{ request('tanggal_mulai') }}"
+                   class="form-control shadow-sm"
+                   style="border-radius:14px; border:1px solid #c4b5fd;">
+        </div>
+
+        <div class="col-md-4 d-flex gap-2">
+            <button class="btn btn-primary px-4" style="border-radius:14px;">
+                <i class="bi bi-funnel-fill me-1"></i> Filter
+            </button>
+
+            <a href="{{ route('admin.aspirasi.index') }}"
+               class="btn btn-secondary px-4"
+               style="border-radius:14px;">
+                Reset
+            </a>
+        </div>
+    </div>
+</form>
+
         <div class="table-responsive">
             <table class="table table-hover align-middle">
                 <thead>

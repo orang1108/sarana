@@ -59,9 +59,7 @@
 
 @section('content')
 <div class="main-card">
-    <h3 class="page-title text-center">
-        <i class="bi bi-tags me-2"></i>Kelola Kategori Aspirasi
-    </h3>
+
 
     @if(session('success'))
         <div class="alert alert-success alert-dismissible fade show">
@@ -117,17 +115,17 @@
         </span>
 
         {{-- TOMBOL HAPUS --}}
-        <form action="{{ route('admin.kategori.destroy', $kategori->id) }}"
-              method="POST"
-              onsubmit="return confirm('Yakin ingin menghapus kategori ini?')">
-            @csrf
-            @method('DELETE')
-            <button class="btn btn-sm btn-danger">
-                <i class="bi bi-trash"></i>
-            </button>
-        </form>
+    <form action="{{ route('admin.kategori.destroy', $kategori->id) }}"
+                method="POST"
+                onsubmit="return confirm('Yakin ingin menghapus kategori ini?')">
+                @csrf
+                @method('DELETE')
+                <button class="btn btn-sm btn-danger">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </form>
+        </div>
     </div>
-</div>
 @if(session('error'))
     <div class="alert alert-danger alert-dismissible fade show">
         <i class="bi bi-exclamation-circle me-2"></i>

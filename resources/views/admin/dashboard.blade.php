@@ -62,9 +62,7 @@
 @section('content')
 {{-- NAVBAR --}}
 <div class="navbar d-flex justify-content-between align-items-center mb-4">
-    <h5 class="fw-bold mb-0" style="color: #7c3aed;">
-        <i class="bi bi-house-door me-2"></i>Dashboard
-    </h5>
+   
     <span class="text-muted">
         Halo, <strong>{{ auth()->user()->name }}</strong>
     </span>

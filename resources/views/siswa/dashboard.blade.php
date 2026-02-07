@@ -33,6 +33,13 @@
         border-color: #7c3aed;
     }
 
+    .chart-wrapper {
+    position: relative;
+    width: 100%;
+    height: 200px; /* ✅ lebih kecil & clean */
+}
+
+
     .icon-box {
         width: 80px;
         height: 80px;
@@ -68,12 +75,6 @@
 @endsection
 
 @section('content')
-{{-- NAVBAR --}}
-<div class="navbar">
-    <h5 class="welcome-text mb-0">
-        <i class="bi bi-emoji-smile me-2"></i>Selamat Datang, {{ auth()->user()->name }}!
-    </h5>
-</div>
 
 {{-- STATISTIK --}}
 @php
@@ -83,6 +84,9 @@
     $proses = \App\Models\Aspirasi::where('nis', $nis)->where('status', 'proses')->count();
     $selesai = \App\Models\Aspirasi::where('nis', $nis)->where('status', 'selesai')->count();
 @endphp
+
+
+
 
 <div class="row g-4 mb-4">
     <div class="col-md-3">
@@ -124,7 +128,7 @@
                     <div class="icon-box mx-auto mb-3">
                         <i class="bi bi-pencil-square"></i>
                     </div>
-                    <h6 class="menu-title mb-2">Input Aspirasi</h6>
+                    <h6 class="menu-title mb-2">Buat Aspirasi</h6>
                     <p class="text-muted mb-0">Kirim keluhan atau saran Anda</p>
                 </div>
             </div>
@@ -138,11 +142,70 @@
                     <div class="icon-box mx-auto mb-3">
                         <i class="bi bi-clock-history"></i>
                     </div>
-                    <h6 class="menu-title mb-2">Histori Aspirasi</h6>
+                    <h6 class="menu-title mb-2">lihat histori aspirasi</h6>
                     <p class="text-muted mb-0">Lihat status dan feedback</p>
                 </div>
             </div>
         </a>
     </div>
 </div>
+{{-- CHART ASPIRASI --}}
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card shadow-lg border-0">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3" style="color:#7c3aed">
+                    <i class="bi bi-graph-up me-2"></i>Grafik Aspirasi
+                </h5>
+
+                <canvas id="aspirasiChart" height="120"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
 @endsection
+
+@section('extra-js')
+<script>
+const ctx = document.getElementById('aspirasiChart');
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['Total', 'Pending', 'Proses', 'Selesai'],
+        datasets: [{
+            label: 'Jumlah Aspirasi',
+            data: [
+                {{ $totalAspirasi }},
+                {{ $pending }},
+                {{ $proses }},
+                {{ $selesai }}
+            ],
+            borderColor: '#7c3aed',
+            backgroundColor: 'rgba(124,58,237,.15)',
+            tension: 0.4,
+            fill: true,
+            pointRadius: 6,
+            pointBackgroundColor: '#7c3aed',
+            pointBorderColor: '#fff',
+            pointBorderWidth: 2
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: { stepSize: 1 }
+            }
+        }
+    }
+});
+</script>
+@endsection
+
+

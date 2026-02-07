@@ -38,9 +38,7 @@
 
 @section('content')
 <div class="main-card">
-    <h3 class="page-title text-center">
-        <i class="bi bi-clock-history me-2"></i>Histori Aspirasi
-    </h3>
+
 
     @if($aspirasis->isEmpty())
         <div class="text-center py-5 text-muted">
@@ -48,6 +46,34 @@
             <h5 class="mt-3">Belum ada aspirasi yang diberi feedback</h5>
         </div>
     @else
+
+    {{-- FILTER TANGGAL HISTORI --}}
+<form method="GET" class="mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label class="fw-semibold text-purple">Tanggal Mulai</label>
+            <input type="date"
+                   name="tanggal_mulai"
+                   value="{{ request('tanggal_mulai') }}"
+                   class="form-control shadow-sm"
+                   style="border-radius:14px; border:1px solid #c4b5fd;">
+        </div>
+
+        <div class="col-md-4 d-flex gap-2">
+            <button class="btn btn-primary px-4" style="border-radius:14px;">
+                <i class="bi bi-funnel-fill me-1"></i> Filter
+            </button>
+
+            <a href="{{ route('admin.aspirasi.histori') }}"
+               class="btn btn-secondary px-4"
+               style="border-radius:14px;">
+                Reset
+            </a>
+        </div>
+    </div>
+</form>
+
+
         <div class="table-responsive">
             <table class="table table-hover align-middle">
                 <thead>
@@ -64,32 +90,67 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach($aspirasis as $index => $asp)
-                    <tr>
-                        <td class="text-center fw-bold">{{ $index + 1 }}</td>
-                        <td>{{ $asp->siswa->user->name ?? $asp->pelapor }}</td>
-                        <td class="text-center">{{ $asp->nis }}</td>
-                        <td>
-                            <span class="badge bg-info text-white">
-                                {{ $asp->kategori->nama ?? '-' }}
-                            </span>
-                        </td>
-                        <td>{{ $asp->lokasi }}</td>
-                        <td><small>{{ Str::limit($asp->keterangan, 40) }}</small></td>
-                        <td class="text-center">
-                            <span class="badge bg-success">
-                                <i class="bi bi-check-circle me-1"></i>Selesai
-                            </span>
-                        </td>
-                        <td><small class="text-primary">{{ $asp->feedback }}</small></td>
-                        <td class="text-center">
-                            <small>
-                                {{ $asp->updated_at->format('d/m/Y') }}<br>
-                                <span class="text-muted">{{ $asp->updated_at->format('H:i') }}</span>
-                            </small>
-                        </td>
-                    </tr>
-                    @endforeach
+                   <tbody>
+                            @foreach($aspirasis as $index => $asp)
+                            <tr>
+                                {{-- No --}}
+                                <td class="text-center fw-bold">{{ $index + 1 }}</td>
+
+                                {{-- Pelapor --}}
+                                <td>{{ $asp->siswa->user->name ?? $asp->pelapor }}</td>
+
+                                {{-- NIS --}}
+                                <td class="text-center">{{ $asp->nis }}</td>
+
+                                {{-- Kategori --}}
+                                <td class="text-center">
+                                    <span class="badge bg-info text-white">
+                                        {{ $asp->kategori->nama ?? '-' }}
+                                    </span>
+                                </td>
+
+                                {{-- Lokasi --}}
+                                <td>{{ $asp->lokasi }}</td>
+
+                                {{-- Keterangan --}}
+                                <td>
+                                    <small>{{ Str::limit($asp->keterangan, 40) }}</small>
+                                </td>
+
+                                {{-- Status --}}
+                                <td class="text-center">
+                                    <span class="badge bg-success">
+                                        <i class="bi bi-check-circle me-1"></i> Selesai
+                                    </span>
+                                </td>
+
+                                {{-- ✅ FEEDBACK (INI YANG BARU & BENAR) --}}
+                                <td>
+                                    @if($asp->feedback)
+                                        <span class="badge bg-success">
+                                            <i class="bi bi-check-circle me-1"></i> Sudah Feedback
+                                        </span>
+                                        <div class="small text-primary mt-1">
+                                            {{ $asp->feedback }}
+                                        </div>
+                                    @else
+                                        <span class="badge bg-secondary">
+                                            <i class="bi bi-clock me-1"></i> Belum Feedback
+                                        </span>
+                                    @endif
+                                </td>
+
+                                {{-- Tanggal --}}
+                                <td class="text-center">
+                                    <small>
+                                        {{ $asp->updated_at->format('d/m/Y') }}<br>
+                                        <span class="text-muted">{{ $asp->updated_at->format('H:i') }}</span>
+                                    </small>
+                                </td>
+                            </tr>
+                            @endforeach
+                            </tbody>
+
                 </tbody>
             </table>
         </div>

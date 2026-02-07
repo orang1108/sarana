@@ -40,9 +40,7 @@
 
 @section('content')
 <div class="main-card">
-    <h3 class="page-title">
-        <i class="bi bi-clock-history me-2"></i>Histori Aspirasi Saya
-    </h3>
+
 
     @if($aspirasis->isEmpty())
         <div class="text-center py-5 text-muted">
@@ -51,6 +49,45 @@
             <p>Anda belum pernah mengirim aspirasi</p>
         </div>
     @else
+
+     {{-- 🔍 FILTER ASPIRASI SISWA --}}
+    <form method="GET" class="mb-4">
+        <div class="row g-3 align-items-end">
+            {{-- STATUS --}}
+            <div class="col-md-4">
+                <label class="fw-semibold text-purple">Status Aspirasi</label>
+                <select name="status" class="form-select shadow-sm">
+                    <option value="">🔍 Semua Status</option>
+                    <option value="pending" {{ request('status')=='pending' ? 'selected' : '' }}>
+                        ⏳ Belum Diproses
+                    </option>
+                    <option value="proses" {{ request('status')=='proses' ? 'selected' : '' }}>
+                        🔧 Sedang Diproses
+                    </option>
+                    <option value="selesai" {{ request('status')=='selesai' ? 'selected' : '' }}>
+                        ✅ Selesai
+                    </option>
+                </select>
+            </div>
+
+            <div class="col-md-2 d-flex gap-2">
+                <button class="btn btn-primary w-100">
+                    <i class="bi bi-funnel-fill"></i>
+                </button>
+
+                <a href="{{ route('siswa.aspirasi.history') }}"
+                   class="btn btn-secondary w-100">
+                    Reset
+                </a>
+            </div>
+        </div>
+    </form>
+
+    {{-- 📋 TABEL RIWAYAT ASPIRASI --}}
+    {{-- (isi tabel di bawah sini) --}}
+</div>
+
+
         <div class="table-responsive">
             <table class="table table-hover align-middle">
                 <thead>

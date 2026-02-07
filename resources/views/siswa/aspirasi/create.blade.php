@@ -56,9 +56,8 @@
 
 @section('content')
 <div class="main-card">
-    <h3 class="page-title">
-        <i class="bi bi-pencil-square me-2"></i>Input Aspirasi Baru
-    </h3>
+
+    
 
     @if(session('success'))
         <div class="alert alert-success alert-dismissible fade show">

@@ -27,6 +27,7 @@ class SiswaSeeder extends Seeder
     Siswa::firstOrCreate(
         ['user_id' => $user->id],
         [
+            'nama' => 'Sutris',
             'nis' => '123456',
             'kelas' => 'X RPL 1',
         ]
